@@ -1,0 +1,363 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* MAIN APP */
+
+.app {
+  min-height: 100vh;
+  display: grid;
+
+  grid-template-columns: 150px 1fr 90px;
+  grid-template-rows: 72px 1fr 53px;
+
+  background: #eeeeee;
+  gap: 0;
+}
+
+/* NAVBAR */
+
+.navbar {
+  grid-column: 1 / 4;
+  grid-row: 1;
+
+  background: royalblue;
+  color: white;
+
+  display: flex;
+  align-items: center;
+
+  padding: 12px;
+  gap: 0;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* SEARCH */
+
+.search {
+  width: 225px;
+  padding: 13px;
+
+  border: none;
+  border-radius: 5px;
+
+  margin-left: clamp(40px, 14vw, 240px);
+}
+
+/* DESKTOP LINKS */
+
+.desktop-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: 300px;
+  margin-right: 0;
+}
+
+.desktop-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+/* LINK HOVER ANIMATION */
+
+.desktop-links a:hover {
+  color: #d6e4ff;
+  transform: translateY(-3px);
+}
+
+/* DARK BUTTON */
+
+.desktop-links button:first-of-type {
+  background-color: green;
+  color: white;
+  margin-left: 400px;
+}
+
+/* LOGOUT BUTTON */
+
+.desktop-links button:last-of-type {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+/* COMMON BUTTON STYLING */
+
+.desktop-links button {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* BUTTON HOVER ANIMATION */
+
+.desktop-links button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* MOBILE MENU */
+
+.menu-container {
+  display: none;
+  position: relative;
+}
+
+.menu-btn {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* MENU BUTTON HOVER */
+
+.menu-btn:hover {
+  transform: scale(1.05);
+  background-color: #dddddd;
+}
+
+/* DROPDOWN */
+
+.dropdown {
+  position: absolute;
+  top: 40px;
+  right: 0;
+
+  width: 140px;
+  background: white;
+  border: 1px solid #cccccc;
+
+  display: flex;
+  flex-direction: column;
+
+  z-index: 100;
+}
+
+.dropdown a,
+.dropdown button {
+  padding: 12px;
+  text-decoration: none;
+
+  color: black;
+  background: white;
+
+  border: none;
+  text-align: left;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* DROPDOWN HOVER */
+
+.dropdown a:hover,
+.dropdown button:hover {
+  background: #dddddd;
+  padding-left: 17px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  grid-column: 1;
+  grid-row: 2;
+
+  background: #555555;
+  color: white;
+
+  padding: 15px 12px;
+}
+
+.sidebar select {
+  width: 100%;
+  padding: 10px;
+}
+
+.sidebar p {
+  margin-top: 15px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+  grid-column: 2;
+  grid-row: 2;
+
+  display: grid;
+
+  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-rows: 225px 225px;
+
+  gap: 5px;
+  padding: 10px 15px;
+}
+
+.main div {
+  border: 2px solid #cccccc;
+  border-radius: 8px;
+
+  padding: 12px;
+  background: #e9eeee;
+}
+
+/* DIV4 */
+
+.main .div4 {
+  grid-column: 1 / -1;
+}
+
+/* ARTICLE */
+
+.article {
+  grid-column: 3;
+  grid-row: 2;
+
+  background: #555555;
+  color: white;
+
+  padding: 15px 12px;
+}
+
+/* FOOTER */
+
+.footer {
+  grid-column: 1 / 4;
+  grid-row: 3;
+
+  background: royalblue;
+  color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* DARK MODE */
+
+.app.dark {
+  background: #222222;
+}
+
+.app.dark .main div {
+  background: #333333;
+  color: white;
+  border-color: #666666;
+}
+
+.app.dark .sidebar,
+.app.dark .article {
+  background: #222222;
+  color: white;
+}
+
+.app.dark .navbar,
+.app.dark .footer {
+  background: #111111;
+}
+
+.app.dark .dropdown,
+.app.dark .dropdown a,
+.app.dark .dropdown button {
+  background: #333333;
+  color: white;
+}
+
+.app.dark .dropdown a:hover,
+.app.dark .dropdown button:hover {
+  background: #555555;
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 768px) {
+
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: 60px 1fr 45px;
+  }
+
+  /* HIDE SIDEBAR AND ARTICLE */
+
+  .sidebar,
+  .article {
+    display: none;
+  }
+
+  /* NAVBAR */
+
+  .navbar {
+    grid-column: 1;
+    grid-row: 1;
+
+    justify-content: space-between;
+    padding: 10px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .search {
+    width: 110px;
+    padding: 8px;
+    margin-left: 0;
+  }
+
+  /* HIDE DESKTOP LINKS */
+
+  .desktop-links {
+    display: none;
+  }
+
+  /* SHOW MOBILE MENU */
+
+  .menu-container {
+    display: block;
+  }
+
+  /* MAIN CONTENT */
+
+  .main {
+    grid-column: 1;
+    grid-row: 2;
+
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 150px);
+
+    padding: 10px;
+  }
+
+  .main .div4 {
+    grid-column: 1;
+  }
+
+  /* FOOTER */
+
+  .footer {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
