@@ -701,4 +701,107 @@ textarea {
     margin-bottom: 5px;
 }
 
+.students-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.student-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    max-width: 300px;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: 0.5fr 1fr 0.8fr 1.5fr 0.8fr 1.5fr;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.member-grid {
+    display: grid;
+    grid-template-columns: 0.5fr 1fr 0.8fr 1.5fr 0.8fr;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.student-header,
+.student-row {
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.student-header span,
+.student-row span {
+    width: auto;
+    text-align: center;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+@media (max-width: 700px) {
+    .student-header,
+    .student-row {
+        min-width: 650px;
+    }
+
+    .students-container {
+        overflow-x: auto;
+    }
+}
+
+/* MARKS SORT BUTTON */
+
+.marks-heading {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.sort-button {
+    background: white;
+    color: #0868f9;
+    border: none;
+    border-radius: 4px;
+    width: 25px;
+    height: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.2s ease;
+}
+
+.sort-button:hover {
+    background: #dceaff;
+    transform: scale(1.08);
+}
+
+.member-grid {
+    grid-template-columns: 0.5fr 1fr 1fr 1.5fr 0.8fr;
+}
+
+.admin-grid {
+    grid-template-columns: 0.5fr 1fr 1fr 1.5fr 0.8fr 1.5fr;
+}
+
+
+
 }
