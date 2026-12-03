@@ -1,0 +1,31 @@
+1. Student Management App
+I created an app to manage student records and marks.
+ I learned routing, 
+Supabase, authentication, and global state management.
+ These help manage data securely.
+
+2. Notes App
+I created an app to write, 
+edit, and delete notes. 
+I learned Zustand, notifications, and Supabase. 
+These help store notes and manage updates.
+
+3. Movie Search App
+I created an app to search and explore movies.
+ I learned API integration, routing, and pagination. 
+ These help fetch and display movie data efficiently.
+
+ // topics covered - 
+ -> Routing – Navigation between different pages.
+
+-> Global State Management – Sharing data between components.
+
+-> Notifications – Displaying success and error messages.
+
+-> Pagination – Showing data in smaller sections.
+
+-> API – Fetching data from external services.
+
+-> Supabase – Storing and managing database records.
+
+-> Authentication – Secure login and signup systems.
