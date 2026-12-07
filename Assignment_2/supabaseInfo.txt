@@ -1,0 +1,22 @@
+
+// Query to set Admin
+update auth.user 
+set raw_app_meta_data = '{"role":"admin"}' 
+where email = 'email id of user to be designated as admin'; 
+
+alter table public.students enable row level security; 
+
+--1. Everyone (logged in or logged out) can view students
+create policy "enable read access for all users" 
+on public students 
+for select 
+to authenticated 
+using(true); 
+
+--2. Admins have full control(Insert,Update,Delete)
+create policy "enable full access for admins" 
+on public.students 
+for all 
+to authenticated 
+using ((auth.jwt()->raw_app_meta_data->'role')='admin')
+with check((auth.jwt()->'app_metadata'->>'role')='admin');
