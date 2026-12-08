@@ -1,5 +1,6 @@
 //Notes App 
--Which files are there in notes app? 
+
+1. Which files are there in notes app? 
 
 App.jsx
 Home.jsx
@@ -22,222 +23,42 @@ vercel.json
 README.md
 image.png
 
--What is the need of those files?
+2. What is the need of those files?
 
-File	                                    Purpose
-index.html                  	Provides the main HTML page of the application.
-main.jsx	                    Entry point that renders the React application.
-App.jsx	Main                    component that manages application pages and routing.
-Home.jsx	                    Displays the home page.
-SignUp.jsx	                    Handles new user registration.
-SignIn.jsx	                    Handles existing user login.
-Session.jsx	                    Checks the user's login session.
-Protected.jsx	                Restricts access to private pages for unauthenticated users.
-Notes.jsx	                    Displays notes and handles user interactions like adding, editing and deleting notes.
-useAuthStore.jsx	            Manages authentication state using Zustand.
-useNotesStore.jsx	            Manages notes data and CRUD operations using Zustand.
-supabaseClient.js	            Establishes the connection with Supabase.
-index.css	                    Contains the application's styling.
-.env	                        Stores environment variables such as Supabase URL and key.
-.gitignore	                    Prevents selected files, such as .env, from being uploaded to GitHub.
-package.json	                Contains project dependencies and scripts.
-package-lock.json	            Locks dependency versions for consistent installation.
-vercel.json	                    Stores optional Vercel deployment configuration.
+- App.jsx: Main component that manages pages and routing.
+- Home.jsx: Displays the home page.
+- SignIn.jsx: Handles user login.
+- SignUp.jsx: Handles user registration.
+- Session.jsx: Checks the user's login session.
+- Protected.jsx: Protects private pages.
+- Notes.jsx: Displays notes and handles adding, editing and deleting.
+- useAuthStore.jsx: Manages authentication using Zustand.
+- useNotesStore.jsx: Manages notes and CRUD operations.
+- supabaseClient.js: Connects the application to Supabase.
+- main.jsx: Entry point of the React application.
+- index.css: Contains the styling.
+- index.html: Provides the root HTML page.
+- package.json: Stores dependencies and scripts.
+- .gitignore: Prevents selected files from being uploaded to GitHub.
+- .env.example: Shows the required environment variables.
+- vercel.json: Contains deployment configuration.
 
 
--Describe what is written there in each file?
-1. App.jsx
-Purpose: Main application component.
-- Acts as the main container of the application.
-- Manages which components should be displayed.
-- Connects different application components.
-- Displays the appropriate page based on authentication and routing.
+3. Describe flow of the System?
+The application starts from index.html, then main.jsx renders App.jsx.
+The user can sign up or log in through the respective components. Supabase verifies the user's credentials.
+After login, Protected.jsx allows access to the Notes dashboard.
+In Notes.jsx, users can add, view, edit and delete notes. 
+The useNotesStore.jsx file manages these operations using Zustand and communicates with Supabase through supabaseClient.js.
+Supabase stores the notes in its database, and React updates the screen whenever the state changes.
 
-2. Home.jsx
-Purpose: Home page.
-- Displays the welcome screen.
-- Provides an introduction to the Notes App.
-- Contains navigation options for Sign In and Sign Up.
-
-3. Notes.jsx
-Purpose: Notes dashboard.
-- Displays all user notes.
-- Allows users to create new notes.
-- Allows users to edit existing notes.
-- Allows users to delete notes.
-- Provides the logout option.
-- Uses functions from useNotesStore.jsx.
-
-4. SignIn.jsx
-Purpose: User login.
-- Provides email and password input fields.
-- Allows existing users to log in.
-- Validates user credentials.
-- Calls the authentication function from useAuthStore.jsx.
-- Displays error messages when login fails.
-
-5. SignUp.jsx
-Purpose: User registration.
-- Allows new users to create accounts.
-- Takes email and password as input.
-- Validates registration details.
-- Sends registration requests to Supabase.
-
-6. Session.jsx
-Purpose: Session management.
-- Checks the user's existing login session.
-- Restores the authentication session.
-- Helps maintain login status when the application is reopened.
-- Communicates with Supabase authentication.
-
-7. Protected.jsx
-Purpose: Route protection.
-- Checks whether a user is authenticated.
-- Allows authenticated users to access private pages.
-- Redirects unauthenticated users to the Sign In page.
-- Prevents unauthorized access to the Notes dashboard.
-
-8. main.jsx
-Purpose: Entry point of the React application.
-- Imports the main application component.
-- Configures React Router.
-- Renders the application using ReactDOM.
-- Sets up global components such as ToastContainer.
-
-9. index.css
-Purpose: Global styling.
-- Defines fonts and colours.
-- Styles buttons and input fields.
-- Defines layouts and spacing.
-- Provides consistent styling throughout the application.
-
-10. useAuthStore.jsx
-Purpose: Authentication state management using Zustand.
-It contains functions such as:
-- signUp() – Creates a new user account.
-- signIn() – Logs in an existing user.
-- signOut() – Logs out the user.
-- getSession() – Retrieves the current authentication session.
-
-11. useNotesStore.jsx
-Purpose: Notes state management using Zustand.
-It contains functions such as:
-- fetchNotes() – Retrieves notes from Supabase.
-- addNote() – Adds a new note.
-- updateNote() – Updates an existing note.
-- deleteNote() – Deletes a note.
-- clearNotes() – Clears notes from local state.
-
-12. supabaseClient.js
-Purpose: Establishes the connection between React and Supabase.
-- Imports createClient from Supabase.
-- Uses the Supabase project URL.
-- Uses the Supabase API key.
-- Creates and exports the Supabase client.
-- Allows other files to communicate with the database.
-
-13. index.html
-Purpose: Main HTML file.
-- Contains the root element.
-- Provides the HTML structure in which React renders the application.
-
-14. package.json
-Purpose: Project configuration.
-- Contains project information.
-- Stores dependencies and libraries.
-- Defines scripts such as npm run dev and npm run build.
-
-15. package-lock.json
-Purpose: Dependency management.
-- Stores exact installed dependency versions.
-- Helps maintain consistent installations across systems.
-
-16. .gitignore
-Purpose: Git file management.
-- Specifies which files should not be uploaded to GitHub.
-- Ignores node_modules, dist and environment files.
-- Prevents unnecessary files from being committed.
-
-17. .env.example
-Purpose: Environment variable reference.
-- Contains example environment variable names.
-- Shows which configuration values are required.
-- Does not contain actual secret values.
-
-18. vercel.json
-Purpose: Deployment configuration.
-- Contains Vercel hosting configuration.
-- Can configure routing and URL rewrites.
-- Helps deploy the React application correctly.
-
--Describe flow of the System? 
-
-1. How the files work together
-The application starts from the index.html file, which provides the root HTML page. Then main.jsx loads the React application and renders the main App.jsx component.
-- App.jsx: It acts as the main component of the application. It manages the different pages and routes.
-- Home.jsx: Displays the home page of the application.
-- SignUp.jsx: Handles new user registration.
-- SignIn.jsx: Handles existing user login.
-- Session.jsx: Checks whether a user already has an active login session.
-- Protected.jsx: Protects private pages so that only authenticated users can access them.
-- Notes.jsx: Displays the notes dashboard, where users can create, view, update and delete notes.
-- useAuthStore.jsx: Uses Zustand to manage authentication-related data and state.
-- useNotesStore.jsx: Uses Zustand to manage notes data and the functions used for adding, updating and deleting notes.
-- supabaseClient.js: Creates the connection between the React application and Supabase.
-- index.css: Contains the styling of the application.
-
-
-2. How the application works internally
-
-When a user opens the application, React loads the main component and checks the user's authentication session.
-If the user is new, they can register through the SignUp page. If they already have an account, they can log in through the SignIn page.
-The authentication requests are sent to Supabase through supabaseClient.js. 
-Supabase verifies the user's credentials and manages their login session.
-After successful login, the user gets access to the protected Notes dashboard.
- The Protected.jsx component ensures that unauthenticated users cannot directly access private pages.
-
-Inside the Notes dashboard, users can perform CRUD operations:
-- Create: Add a new note.
-- Read: Display saved notes.
-- Update: Edit an existing note.
-- Delete: Remove a note.
-
-The useNotesStore.jsx file manages the notes state using Zustand. 
-When a user performs an operation, the store communicates with Supabase through the Supabase client.
-Supabase stores the notes in its PostgreSQL database. Each user's notes are associated with their account,
- and database security policies can restrict users to accessing only their own notes.
-When the data changes, Zustand updates the application state, and React automatically updates the user interface.
-When the user logs out, Supabase ends the authentication session, the application clears the relevant user state, 
-and the user is redirected to the login or home page.
-
-
-3. How Git and GitHub work in the project
-
-After developing the application, I use Git to track changes in my project.
-Git is a version control system that maintains the history of changes in the source code.
-When I add and commit my project, Git saves a snapshot of the changes locally.
-GitHub is the online platform where I host my Git repository.
- I connect my local project to the GitHub repository and push my committed code to it.
-This means my source code is stored online, and I can access its version history and collaborate with others.
-Git manages the code locally, whereas GitHub stores the remote repository online.
-
-4. How Vercel deployment works
-
-After uploading the project to GitHub, I connect my GitHub repository to Vercel.
-Vercel takes the source code from GitHub and builds the React application.
- During deployment, it installs the required dependencies, runs the build command and generates the production version of the application.
-I also configure the required Supabase environment variables in Vercel so that the deployed application can connect to my Supabase project.
-After a successful build, Vercel provides a live URL through which anyone with access can use the application.
-Whenever I make changes to my code and push the updated version to the connected GitHub production branch,
- Vercel can automatically detect those changes, rebuild the project and deploy the latest version.
-
-5. Complete project flow
+4. Complete project flow
 React Application
-index.html → main.jsx → App.jsx → Pages and Components
+index.html -> main.jsx -> App.jsx -> Pages and Components
 Authentication and State Management
 Session.jsx · Protected.jsx · Zustand Stores
 Supabase
-Authentication → Database → CRUD Operations
+Authentication -> Database -> CRUD Operations
 Git
 Tracks code changes and saves commits locally
 GitHub
