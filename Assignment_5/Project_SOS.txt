@@ -1,0 +1,40 @@
+-1. What is your project?
+SOSync is a Java-based Emergency Management System connected to MySQL. 
+It helps manage emergency records, hospitals and response units in one application.
+
+Its main workflow is:
+Report → Prioritize → Recommend Response Unit → Recommend Hospital → Route → Monitor → Resolve → Analyze.
+
+-2. What is the use of this project?
+The main use of SOSync is to make emergency information management easier.
+ In real life, information about emergencies, hospitals and response units can be scattered, 
+ making it difficult to manage everything quickly. Our project brings these records together in one system.
+  It helps organise information, reduces manual record management and makes retrieving emergency details easier. 
+Our aim is to make emergency information more organised and accessible . 
+
+
+-3. What are the five main functionalities?
+Emergency Reporting: Users can submit emergency details, including category, priority, location and description.
+Smart Prioritization: Emergencies are classified according to their urgency.
+Resource Recommendation: The system recommends suitable available ambulances, police units or fire services.
+Hospital Recommendation: Hospitals are compared using facilities, availability, distance and estimated travel time.
+Command Center and Tracking: Officers can view emergency locations, routes, status updates, notifications and analytics.
+
+-4. JavaScript concepts used
+Concept	        Used?	        Explanation
+Destructuring	Yes        	 Extracting values from objects
+Search	        Yes          Finding specific records
+Sort	        Yes	         Arranging records
+Filter	        Yes	         Displaying records matching conditions
+Map        	  Not Yet       Transforming array elements
+Reduce 	      Not Yet	    Combining array values into one result
+Slice   	  Not Yet	    Extracting a portion of an array
+Spread        Not Yet	    Copying or combining arrays and objects
+
+5. Project implementation checklist
+Feature	                   Status	               Explanation
+React Router	            Yes	                Used for navigation between pages
+Notifications	            Yes	                Toast notifications provide feedback
+Global State Management   	Yes	                Used Context API
+Database Connection	        Yes                	React communicates with the Java Spring Boot REST API, which uses local MySQL
+Supabase Connection	      Not yet               Supabase has been created, but integration still needs to be configured and tested
