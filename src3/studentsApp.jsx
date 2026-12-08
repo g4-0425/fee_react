@@ -7,7 +7,8 @@ import { toast } from "react-toastify";
 
 export default function StudentsApp() {
     const navigate = useNavigate();
-const [sectionOrder, setSectionOrder] = useState("asc");
+
+    // USER AUTHENTICATION
     const user = useAuthStore((state) => state.user);
     const logout = useAuthStore((state) => state.signOut);
 
@@ -16,6 +17,7 @@ const [sectionOrder, setSectionOrder] = useState("asc");
 
     const isAdmin = user?.app_metadata?.role === "admin";
 
+    // ZUSTAND STORE
     const {
         students,
         getRecords,
@@ -23,13 +25,24 @@ const [sectionOrder, setSectionOrder] = useState("asc");
         clearRecords
     } = useStudentStore();
 
+    // SEARCH AND SORTING
     const [search, setSearch] = useState("");
     const [sortOrder, setSortOrder] = useState(null);
 
+    // PAGINATION
+    const [currentPage, setCurrentPage] = useState(1);
+    const studentsPerPage = 5;
+
+    // DELETE MODAL
+    const [selectedStudent, setSelectedStudent] = useState(null);
+    const [isDeleting, setIsDeleting] = useState(false);
+
+    // FETCH STUDENT RECORDS
     useEffect(() => {
         getRecords();
     }, [getRecords]);
 
+    // LOGOUT FUNCTION
     async function handleLogout() {
         const result = await logout();
 
@@ -42,16 +55,29 @@ const [sectionOrder, setSectionOrder] = useState("asc");
         }
     }
 
-    async function removeStudent(id) {
-        const result = await deleteRecord(id);
+    // DELETE STUDENT FUNCTION
+    async function removeStudent() {
+        if (!selectedStudent || isDeleting) return;
 
-        if (result.success) {
-            toast.success("Student deleted successfully!");
-        } else {
-            toast.error(result.message);
+        setIsDeleting(true);
+
+        try {
+            const result = await deleteRecord(selectedStudent.id);
+
+            if (result.success) {
+                toast.success("Student deleted successfully!");
+                setSelectedStudent(null);
+            } else {
+                toast.error(result.message);
+            }
+        } catch (error) {
+            toast.error("Something went wrong while deleting.");
+        } finally {
+            setIsDeleting(false);
         }
     }
 
+    // SORT MARKS
     function handleSort() {
         setSortOrder((previous) => {
             if (previous === null || previous === "desc") {
@@ -60,14 +86,19 @@ const [sectionOrder, setSectionOrder] = useState("asc");
 
             return "desc";
         });
+
+        setCurrentPage(1);
     }
 
+    // SEARCH AND FILTER STUDENTS
     const filteredStudents = students
         .filter((student) =>
-            `${student.student_id ?? ""} ${student.name} ${student.section} ${student.roll_number ?? ""}`
+            `${student.student_id ?? ""} ${student.name ?? ""} ${student.section ?? ""} ${student.roll_number ?? ""}`
                 .toLowerCase()
                 .includes(search.toLowerCase())
         )
+
+        // SORT STUDENTS BY MARKS
         .sort((a, b) => {
             if (sortOrder === "asc") {
                 return Number(a.marks) - Number(b.marks);
@@ -80,10 +111,56 @@ const [sectionOrder, setSectionOrder] = useState("asc");
             return 0;
         });
 
+    // TOTAL PAGES
+    const totalPages = Math.ceil(
+        filteredStudents.length / studentsPerPage
+    );
+
+    // ENSURE CURRENT PAGE IS VALID
+    const safePage = Math.min(
+        currentPage,
+        Math.max(totalPages, 1)
+    );
+
+    // UPDATE PAGE IF RECORDS ARE DELETED
+    useEffect(() => {
+        if (currentPage !== safePage) {
+            setCurrentPage(safePage);
+        }
+    }, [currentPage, safePage]);
+
+    // CALCULATE INDEXES
+    const indexOfLastStudent = safePage * studentsPerPage;
+
+    const indexOfFirstStudent =
+        indexOfLastStudent - studentsPerPage;
+
+    // GET FIVE STUDENTS FOR CURRENT PAGE
+    const currentStudents = filteredStudents.slice(
+        indexOfFirstStudent,
+        indexOfLastStudent
+    );
+
+    // PREVIOUS PAGE
+    function handlePrevious() {
+        setCurrentPage((previous) =>
+            Math.max(previous - 1, 1)
+        );
+    }
+
+    // NEXT PAGE
+    function handleNext() {
+        setCurrentPage((previous) =>
+            Math.min(previous + 1, totalPages)
+        );
+    }
+
     return (
         <div className="hf bg20">
 
+            {/* HEADER */}
             <header className="bg50 fxc jsb p3">
+
                 <div>LOGO</div>
 
                 <div className="fxc">
@@ -96,6 +173,7 @@ const [sectionOrder, setSectionOrder] = useState("asc");
                         Logout
                     </button>
                 </div>
+
             </header>
 
             <main className="students-container p2">
@@ -104,6 +182,7 @@ const [sectionOrder, setSectionOrder] = useState("asc");
                     Student Examination Results
                 </h2>
 
+                {/* SEARCH AND ADD RECORD */}
                 <div className="student-toolbar mb2">
 
                     <input
@@ -111,7 +190,10 @@ const [sectionOrder, setSectionOrder] = useState("asc");
                         className="search-box"
                         placeholder="Search students..."
                         value={search}
-                        onChange={(e) => setSearch(e.target.value)}
+                        onChange={(e) => {
+                            setSearch(e.target.value);
+                            setCurrentPage(1);
+                        }}
                     />
 
                     {isAdmin && (
@@ -125,7 +207,13 @@ const [sectionOrder, setSectionOrder] = useState("asc");
 
                 </div>
 
-                <div className={`student-header bg50 br2 ${isAdmin ? "admin-grid" : "member-grid"}`}>
+                {/* TABLE HEADER */}
+                <div
+                    className={`student-header bg50 br2 ${
+                        isAdmin ? "admin-grid" : "member-grid"
+                    }`}
+                >
+
                     <span>S.No.</span>
                     <span>Section</span>
                     <span>Student ID</span>
@@ -146,50 +234,179 @@ const [sectionOrder, setSectionOrder] = useState("asc");
                     </span>
 
                     {isAdmin && <span>Actions</span>}
+
                 </div>
 
+                {/* STUDENT RECORDS */}
                 {filteredStudents.length === 0 ? (
+
                     <p className="p2">
                         No student records found.
                     </p>
+
                 ) : (
-                    filteredStudents.map((student, index) => (
+
+                    currentStudents.map((student, index) => (
+
                         <div
                             key={student.id}
-                            className={`student-row bg71 br2 ${isAdmin ? "admin-grid" : "member-grid"}`}
+                            className={`student-row bg71 br2 ${
+                                isAdmin ? "admin-grid" : "member-grid"
+                            }`}
                         >
-                            <span>{index + 1}</span>
+
+                            <span>
+                                {indexOfFirstStudent + index + 1}
+                            </span>
+
                             <span>{student.section}</span>
+
                             <span>{student.student_id}</span>
+
                             <span>{student.name}</span>
+
                             <span>{student.marks}</span>
 
+                            {/* ADMIN ACTIONS */}
                             {isAdmin && (
+
                                 <div className="actions">
+
                                     <button
                                         className="bg50 btn1"
-                                        onClick={() => navigate(`/update/${student.id}`)}
+                                        onClick={() =>
+                                            navigate(`/update/${student.id}`)
+                                        }
                                     >
                                         Edit
                                     </button>
 
                                     <button
                                         className="bg30 btn1"
-                                        onClick={() => removeStudent(student.id)}
+                                        onClick={() =>
+                                            setSelectedStudent(student)
+                                        }
                                     >
                                         Delete
                                     </button>
+
                                 </div>
+
                             )}
+
                         </div>
+
                     ))
+
                 )}
 
+                {/* PAGINATION */}
+                {filteredStudents.length > 0 && (
+
+                    <div className="pagination">
+
+                        <button
+                            className="bg50"
+                            onClick={handlePrevious}
+                            disabled={safePage === 1}
+                        >
+                            Previous
+                        </button>
+
+                        <span className="page-info">
+                            Page {safePage} of {totalPages}
+                        </span>
+
+                        <button
+                            className="bg50"
+                            onClick={handleNext}
+                            disabled={safePage === totalPages}
+                        >
+                            Next
+                        </button>
+
+                    </div>
+
+                )}
+
+                {/* TOTAL STUDENTS */}
                 <p className="mt2">
                     Total Students: {filteredStudents.length}
                 </p>
 
+                {filteredStudents.length > 0 && (
+
+                    <p className="mt1">
+                        Showing {indexOfFirstStudent + 1} - {
+                            Math.min(
+                                indexOfLastStudent,
+                                filteredStudents.length
+                            )
+                        } of {filteredStudents.length} students
+                    </p>
+
+                )}
+
+                {/* DELETE CONFIRMATION MODAL */}
+                {isAdmin && selectedStudent && (
+
+                    <div
+                        className="modal-overlay"
+                        onClick={() => {
+                            if (!isDeleting) {
+                                setSelectedStudent(null);
+                            }
+                        }}
+                    >
+
+                        <div
+                            className="delete-modal"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="delete-modal-title"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+
+                            <h2 id="delete-modal-title">
+                                Are you sure?
+                            </h2>
+
+                            <p>
+                                You want to delete this student?
+                            </p>
+
+                            <div className="modal-actions">
+
+                                <button
+                                    className="confirm-delete-btn"
+                                    onClick={removeStudent}
+                                    disabled={isDeleting}
+                                >
+                                    {isDeleting
+                                        ? "Deleting..."
+                                        : "Yes, Delete"}
+                                </button>
+
+                                <button
+                                    className="cancel-btn"
+                                    onClick={() =>
+                                        setSelectedStudent(null)
+                                    }
+                                    disabled={isDeleting}
+                                >
+                                    Cancel
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                )}
+
             </main>
+
         </div>
     );
 }
